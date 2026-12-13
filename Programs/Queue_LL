@@ -1,0 +1,87 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node {
+    int val;
+    struct node* next;
+} node;
+
+node* getNode(int el) {
+    node* temp = (node*)malloc(sizeof(node));
+    if (!temp) {
+        printf("Queue Overflow.\n");
+        exit(EXIT_FAILURE);
+    }
+    temp->next = NULL;
+    temp->val = el;
+    return temp;
+}
+
+node* insert(node* rear, node** front, int val) {
+    node* temp = getNode(val);
+    if (!*front) {
+        *front = temp;
+        return temp;
+    }
+    rear->next = temp;
+    return temp;
+}
+
+void del(node** front, node** rear) {
+    if (!*front) {
+        printf("Queue Underflow.\n");
+        return;
+    }
+    node* temp = (*front)->next;
+    printf("Deleted element: %d\n", (*front)->val);
+    free(*front);
+    *front = temp;
+    if (!*front) {
+        *rear = NULL;
+    }
+}
+
+void display(node* front) {
+    if (!front) {
+        printf("Queue is empty.\n");
+        return;
+    }
+    node* curr = front;
+    while (curr) {
+        printf("%d -> ", curr->val);
+        curr = curr->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    node *rear = NULL, *front = NULL;
+    int ch, el;
+    printf("Queue Operations:\n1.Insert\n2.Delete\n3.Display\n4.Exit\n");
+    while (1) {
+        printf("Enter choice: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1:
+                printf("Enter element to insert: ");
+                scanf("%d", &el);
+                rear = insert(rear, &front, el);
+                break;
+            case 2:
+                del(&front, &rear);
+                break;
+            case 3:
+                display(front);
+                break;
+            case 4:
+                while (front) {
+                    node* next = front->next;
+                    free(front);
+                    front = next;
+                }
+                return 0;
+            default:
+                printf("Invalid choice.\n");
+        }
+    }
+}
