@@ -1,0 +1,89 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include <stdbool.h>
+
+struct Node
+{
+    int info;
+    struct Node* link;
+};
+typedef struct Node* NODE;
+
+NODE getNode()
+{
+    NODE first;
+    first=(NODE)malloc(sizeof(struct Node));
+    return first;
+}
+
+void push(int item,NODE *first)
+{
+    NODE temp=getNode();
+    temp->info=item;
+    temp->link=NULL;
+    if(*first==NULL)
+    {
+        *first=temp;
+        return;
+    }
+    temp->link=*first;
+    *first=temp;
+}
+void pop(NODE *first)
+{
+    if(*first==NULL)
+    {
+        printf("Stack is empty");
+        return;
+    }
+    NODE curr=*first;
+    *first=curr->link;
+    free(curr);
+}
+
+void display(NODE first)
+{
+    if(first==NULL)
+    {
+        printf("stack is empty");
+        return;
+    }
+    NODE curr=first;
+    while(curr!=NULL)
+    {
+        printf("%d ",curr->info);
+        curr=curr->link;
+    }
+}
+
+int main()
+{
+    NODE first = NULL;
+    int item;
+    int ch;
+    for(;;)
+    {
+        printf("\n1.Push\n 2.Pop\n 3.Display\n 4.Exit\n");
+        scanf("%d",&ch);
+        switch(ch)
+        {
+        case 1:
+            printf("Enter value: ");
+            scanf("%d",&item);
+            push(item,&first);
+            break;
+        case 2:
+            pop(&first);
+            break;
+        case 3:
+            display(first);
+            break;
+        case 4:
+            exit(0);
+        default:
+            printf("Invalid Choice\n");
+        }
+
+    }
+
+}
